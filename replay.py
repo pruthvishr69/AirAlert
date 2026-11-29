@@ -3,7 +3,8 @@ import time
 
 import numpy as np
 
-from src.decide import ADVICE, tier
+from decide import ADVICE, tier
+
 
 
 def pick_window(test, hours=48):
