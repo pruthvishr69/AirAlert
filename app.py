@@ -1,18 +1,18 @@
 import os
 from fastapi import FastAPI
-from src.loader import load_wide_hourly
-from src.prepare import build_table, clean, add_features, feature_names, training_rows, load_weather
-from src.train import time_split, train_model
-from src.replay import pick_window, replay
-from src.decide import DISCLAIMER
+from loader import load_wide_hourly
+from prepare import build_table, clean, add_features, feature_names, training_rows, load_weather
+from train import time_split, train_model
+from replay import pick_window, replay
+from decide import DISCLAIMER
 
 app = FastAPI(title="AirAlert AQI Spike Early Warning API")
 
 @app.on_event("startup")
 def startup_event():
-    # Update these filenames if your CSVs are named differently (e.g., "hebbal.csv")
-    aqi_path = os.getenv("AQI_CSV", "tests/synth_wide.csv")
-    weather_path = os.getenv("WEATHER_CSV", "tests/synth_weather.csv")
+    # Update these filenames to match the exact CSV names in your main folder
+    aqi_path = os.getenv("AQI_CSV", "hebbal.csv")
+    weather_path = os.getenv("WEATHER_CSV", "weather.csv")
     
     raw = load_wide_hourly(aqi_path)
     weather = load_weather(weather_path) if os.path.exists(weather_path) else None
@@ -39,4 +39,3 @@ def run_live_replay():
         for ts, aqi, prob, tr in rows
     ]
     return {"timing_stats": stats, "predictions": formatted_rows, "disclaimer": DISCLAIMER}
-
